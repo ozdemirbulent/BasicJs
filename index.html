@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <title>Teknik Beceriler - Portfolyo</title>
+  </head>
+  <body>
+    <div class="skillBox">
+      <h3 class="title">Teknik Beceriler</h3>
+
+      <div id="skill-container" class="skillContainer"></div>
+    </div>
+    <div class="inputContainer">
+      <h3 class="header">Beceri Ekle</h3>
+      <input type="text" class="nam" placeholder="Yeni Beceri Adı" />
+      <input
+        type="number"
+        class="lev"
+        min="0"
+        placeholder="Yeni Beceri Seviyesi (%)"
+      />
+      <input
+        type="text"
+        class="icon"
+        placeholder="Yeni Beceri İkonu (örn: fa-solid fa-code)"
+      />
+      <input
+        type="color"
+        class="color"
+        placeholder="Yeni Beceri Rengi"
+      />
+      <button id="add-btn" class="main-btn">YENİ BECERİ EKLE</button>
+    </div>
+
+    <button id="swap" class="swap" type="button" >Yerlerini Değiştir</button>
+    <button id="theme-btn" class="theme-btn">Tema Değiştir</button>
+    <script src="script.js"></script>
+  </body>
+</html>

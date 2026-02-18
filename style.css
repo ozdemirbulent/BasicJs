@@ -1,0 +1,410 @@
+:root {
+  --card-bg: rgba(255, 255, 255, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #050000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  flex-direction: row;
+  gap: 50px;
+}
+
+.header {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.skillContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.5s ease-in-out;
+}
+
+.skillBox {
+  background-color: var(--card-bg);
+  width: 450px;
+  padding: 40px;
+  border-radius: 35px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.skillBox:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    rgba(14, 30, 37, 0.12) 0px 2px 4px 0px,
+    rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;
+}
+
+.title {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 35px;
+  text-align: center;
+  letter-spacing: 3px;
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bar {
+  position: relative;
+  margin-bottom: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.info {
+  color: #efefef;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.info i {
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+.deleteIcon {
+  position: absolute;
+  top: 50%;
+  right: -35px;
+  background-color: #ff6a00;
+  color: #fff;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: 0.3s;
+}
+
+.deleteIcon:hover {
+  transform: scale(1.5);
+  opacity: 1;
+  filter: brightness(1.1);
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.fill {
+  position: relative;
+  height: 100%;
+  width: 0;
+  background-color: var(--clr);
+  border-radius: 10px;
+  box-shadow: 0 0 15px var(--clr);
+  animation: grow 2s cubic-bezier(0.17, 0.67, 0.83, 0.67) forwards;
+  animation-delay: var(--delay);
+}
+
+.tooltip {
+  position: absolute;
+  top: -35px;
+  right: -15px;
+  background-color: var(--clr);
+  color: #000;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+  animation-delay: calc(var(--delay) + 1.2s);
+}
+
+.tooltip::before {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--clr);
+}
+
+.main-btn {
+  margin-top: 10px;
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 15px;
+  border: none;
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.main-btn:hover {
+  transform: scale(1.02);
+  filter: brightness(1.1);
+}
+
+body.zoom .skillBox {
+  transform: scale(1.15);
+  z-index: 10;
+}
+
+.inputContainer {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  background-color: #ff6a00;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: rgba(0, 0, 0, 0.56) 0px 22px 70px 4px;
+  transition:
+    transform 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+}
+
+.inputContainer:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(238, 9, 121, 0.4);
+}
+
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  width: 100%;
+}
+
+input::placeholder {
+  color: #999;
+}
+
+body.swap {
+  flex-direction: row-reverse;
+}
+
+#swap {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  width: 130px;
+  height: 40px;
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  color: white;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition:
+    transform 0.3s ease-in-out,
+    filter 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+  transform: scale(1);
+  filter: brightness(1);
+  box-shadow: 0 0 15px rgba(238, 9, 121, 0.4);
+}
+
+#swap:hover {
+  transform: scale(1.1);
+  filter: brightness(1.1);
+  box-shadow: 0 0 15px rgba(238, 9, 121, 0.4);
+}
+
+.theme-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  width: 120px;
+  height: 40px;
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  color: white;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.theme-btn:hover {
+  transform: scale(1.1);
+  filter: brightness(1.5);
+  box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
+}
+.color {
+  padding: 0;
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+body.dark-theme {
+  background: linear-gradient(90deg, #070104a5, #060606);
+  color: #fff;
+}
+body.light-theme {
+  background-color: #fff;
+  color: #000;
+}
+body.dark-theme .skillBox {
+  background-color: yellow;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 40px 100px rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: all 0.5s ease-in-out;
+}
+body.dark-theme .skillBox:hover {
+  transform: scale(1.1);
+  border-color: rgba(8, 7, 7, 0.3);
+  box-shadow: 0 40px 100px rgba(2, 2, 2, 0.2);
+}
+body.dark-theme .title {
+  background: linear-gradient(90deg, black, black);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 30px;
+  text-shadow: black 0px 0px 2px;
+}
+body.dark-theme .deleteIcon {
+  background-color: #060606;
+  color: #fff;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: 0.5s;
+}
+body.dark-theme .deleteIcon:hover {
+  transform: scale(1.5);
+  opacity: 1;
+  filter: brightness(1.1);
+}
+body.dark-theme span {
+  color: #060000;
+}
+
+body.dark-theme .inputContainer {
+  background-color: #060606;
+  box-shadow: rgba(255, 255, 255, 0.1) 0px 22px 70px 4px;
+  transition: all 0.5s ease-in-out;
+}
+body.dark-theme .inputContainer:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+}
+body.dark-theme #swap {
+  background: linear-gradient(90deg, #060606, #060606);
+  color: white;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.5s;
+}
+body.dark-theme #swap:hover {
+  transform: scale(1.1);
+  filter: brightness(1.1);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+body.dark-theme .theme-btn {
+  background: linear-gradient(90deg, #060606, #060606);
+  color: white;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.7s ease-in-out;
+}
+body.dark-theme .theme-btn:hover {
+  transform: scale(1.1);
+  filter: brightness(1.5);
+  box-shadow: rgb(255, 255, 255) 0px 20px 30px -10px;
+}
+body.light-theme .skillBox {
+  background-color: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+  color: #000;
+}
+body.light-theme .skillBox:hover {
+  transform: scale(1.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.2);
+}
+body.light-theme .title {
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 30px;
+  text-shadow: none;
+}
+
+@keyframes grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--w);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
